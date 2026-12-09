@@ -449,22 +449,6 @@ main {
     transform: scale(1.05);
 }
 
-/* Cabecera con logo transparente: se muestra completo, sin recorte */
-.game-header-logo {
-    background: radial-gradient(circle at center, var(--glow-purple), #000000);
-}
-
-.game-header-logo .game-header-image {
-    object-fit: contain;
-    padding: 20px;
-}
-
-@media (max-width: 768px) {
-    .game-header-logo .game-header-image {
-        padding-top: 64px;
-    }
-}
-
 .game-status-badge {
     position: absolute;
     top: 16px;
@@ -496,11 +480,6 @@ main {
 .game-images {
     display: grid;
     gap: 1rem;
-}
-
-.game-images-portrait {
-    grid-template-columns: 1fr 1fr;
-    align-content: start;
 }
 
 .game-image {
@@ -969,3 +948,46 @@ footer {
         gap: 0.75rem;
     }
 } 
+
+/* Tarjeta de juego móvil (Not Enough Pet Food): logo, texto centrado y capturas en fila */
+.game-header-logo {
+    height: 240px;
+    background: radial-gradient(ellipse at center, var(--glow-purple), #000000 80%);
+}
+
+.game-header-logo .game-header-image {
+    object-fit: contain;
+    padding: 20px;
+}
+
+.game-content-showcase {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.game-content-showcase .game-info {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+}
+
+.game-content-showcase .game-links {
+    width: 100%;
+    max-width: 320px;
+}
+
+.game-images-portrait {
+    grid-template-columns: repeat(4, minmax(0, 200px));
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .game-header-logo .game-header-image {
+        padding-top: 64px;
+    }
+
+    .game-images-portrait {
+        grid-template-columns: repeat(2, minmax(0, 200px));
+    }
+}
