@@ -449,6 +449,22 @@ main {
     transform: scale(1.05);
 }
 
+/* Cabecera con logo transparente: se muestra completo, sin recorte */
+.game-header-logo {
+    background: radial-gradient(circle at center, var(--glow-purple), #000000);
+}
+
+.game-header-logo .game-header-image {
+    object-fit: contain;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .game-header-logo .game-header-image {
+        padding-top: 64px;
+    }
+}
+
 .game-status-badge {
     position: absolute;
     top: 16px;
@@ -480,6 +496,11 @@ main {
 .game-images {
     display: grid;
     gap: 1rem;
+}
+
+.game-images-portrait {
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
 }
 
 .game-image {
